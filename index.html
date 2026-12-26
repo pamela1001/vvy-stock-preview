@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#113737">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>VvY 股仓 · 访问测试</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#123539;background:#f2f6f5}
+header{padding:calc(16px + env(safe-area-inset-top)) 22px 16px;background:#113737;color:white}
+header div{display:flex;align-items:center;gap:9px;max-width:480px;margin:auto;font-weight:600}
+header b{font-size:25px;color:#8cf7cb;letter-spacing:-1px}
+header span{font-weight:400;font-size:14px;color:#c4e9df;margin-left:auto}
+main{max-width:480px;margin:clamp(36px,10vh,88px) auto;padding:0 24px 32px;text-align:center}
+svg{width:86px;height:86px}
+h1{font-size:26px;margin:18px 0 4px}
+p{color:#466464;margin:8px 0 26px}
+button{background:#006c60;color:white;font:inherit;font-weight:600;width:100%;border:0;padding:14px 10px;border-radius:13px;cursor:pointer}
+button:disabled{background:#d3efe6;color:#07564d}
+footer{border-top:1px solid #d3e1dd;padding-top:15px;margin-top:32px;color:#526d6b;font-size:14px}
+</style>
+</head>
+<body>
+<header><div><b>VvY</b> 股仓<span>网络测试</span></div></header>
+<main>
+<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="#d4f2e8"/><path d="M22 41l12 12 24-26" fill="none" stroke="#007562" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<h1>测试页已打开</h1>
+<p id="msg" aria-live="polite">当前网络可以访问这个网址。点一下按钮，检查页面能否响应。</p>
+<button id="check" disabled>正在检查交互…</button>
+<noscript>当前浏览器未启用 JavaScript。</noscript>
+<footer>这里仅测试访问和点击，不含行情或账号数据。测试结果仅在本机显示。</footer>
+</main>
+<script>
+const check=document.getElementById('check')
+check.textContent='点我测试'
+check.disabled=false
+check.onclick=()=>{
+ check.disabled=true
+ check.textContent='点击正常'
+ document.getElementById('msg').textContent='访问和点击都正常。请回到聊天，告诉我你用的是 4G 还是 Wi-Fi。'
+}
+</script>
+</body>
+</html>
